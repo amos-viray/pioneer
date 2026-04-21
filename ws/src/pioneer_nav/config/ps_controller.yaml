@@ -1,0 +1,19 @@
+teleop_twist_joy:
+  ros__parameters:
+    axis_linear:
+      x: 1        # left stick vertical
+    scale_linear:
+      x: 0.5
+
+    axis_angular:
+      yaw: 0      # left stick horizontal
+    scale_angular:
+      yaw: 1.0
+
+    enable_button: 9      # L1 (deadman switch)
+    enable_turbo_button: 5  # R1 (optional boost)
+
+    scale_linear_turbo:
+      x: 1.0
+    scale_angular_turbo:
+      yaw: 2.0

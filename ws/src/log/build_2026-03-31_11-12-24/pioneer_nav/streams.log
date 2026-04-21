@@ -1,0 +1,34 @@
+[2.558s] Invoking command in '/home/ws/ws/src/pioneer_nav': PYTHONPATH=/home/ws/ws/src/build/pioneer_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/pioneer_nav build --build-base /home/ws/ws/src/build/pioneer_nav/build install --record /home/ws/ws/src/build/pioneer_nav/install.log --single-version-externally-managed install_data
+[2.854s] running egg_info
+[2.855s] creating ../build/pioneer_nav/pioneer_nav.egg-info
+[2.871s] writing ../build/pioneer_nav/pioneer_nav.egg-info/PKG-INFO
+[2.872s] writing dependency_links to ../build/pioneer_nav/pioneer_nav.egg-info/dependency_links.txt
+[2.873s] writing requirements to ../build/pioneer_nav/pioneer_nav.egg-info/requires.txt
+[2.873s] writing top-level names to ../build/pioneer_nav/pioneer_nav.egg-info/top_level.txt
+[2.873s] writing manifest file '../build/pioneer_nav/pioneer_nav.egg-info/SOURCES.txt'
+[2.916s] reading manifest file '../build/pioneer_nav/pioneer_nav.egg-info/SOURCES.txt'
+[2.917s] writing manifest file '../build/pioneer_nav/pioneer_nav.egg-info/SOURCES.txt'
+[2.918s] running build
+[2.918s] running build_py
+[2.919s] creating /home/ws/ws/src/build/pioneer_nav/build
+[2.919s] creating /home/ws/ws/src/build/pioneer_nav/build/lib
+[2.919s] creating /home/ws/ws/src/build/pioneer_nav/build/lib/pioneer_nav
+[2.920s] copying pioneer_nav/__init__.py -> /home/ws/ws/src/build/pioneer_nav/build/lib/pioneer_nav
+[2.922s] running install
+[2.931s] running install_lib
+[2.953s] creating /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav
+[2.954s] copying /home/ws/ws/src/build/pioneer_nav/build/lib/pioneer_nav/__init__.py -> /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav
+[2.954s] byte-compiling /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav/__init__.py to __init__.cpython-312.pyc
+[2.955s] running install_data
+[2.956s] creating /home/ws/ws/src/install/pioneer_nav/share/ament_index
+[2.957s] creating /home/ws/ws/src/install/pioneer_nav/share/ament_index/resource_index
+[2.957s] creating /home/ws/ws/src/install/pioneer_nav/share/ament_index/resource_index/packages
+[2.957s] copying resource/pioneer_nav -> /home/ws/ws/src/install/pioneer_nav/share/ament_index/resource_index/packages
+[2.958s] copying package.xml -> /home/ws/ws/src/install/pioneer_nav/share/pioneer_nav
+[2.958s] creating /home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/launch
+[2.958s] copying launch/pioneer_sim.launch.py -> /home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/launch
+[2.959s] running install_egg_info
+[2.983s] Copying ../build/pioneer_nav/pioneer_nav.egg-info to /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav-0.0.0-py3.12.egg-info
+[2.986s] running install_scripts
+[3.121s] writing list of installed files to '/home/ws/ws/src/build/pioneer_nav/install.log'
+[3.163s] Invoked command in '/home/ws/ws/src/pioneer_nav' returned '0': PYTHONPATH=/home/ws/ws/src/build/pioneer_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/pioneer_nav build --build-base /home/ws/ws/src/build/pioneer_nav/build install --record /home/ws/ws/src/build/pioneer_nav/install.log --single-version-externally-managed install_data

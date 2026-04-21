@@ -1,0 +1,115 @@
+[0.416s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.417s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=12, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x7df4fe811c10>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7df4fe98e5a0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7df4fe98e5a0>>)
+[0.588s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.589s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.589s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.589s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.589s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.589s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.589s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/ws/ws/src'
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.589s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.590s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.728s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.729s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extensions ['ignore', 'ignore_ament_install']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extension 'ignore'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extension 'ignore_ament_install'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extensions ['colcon_pkg']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extension 'colcon_pkg'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extensions ['colcon_meta']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extension 'colcon_meta'
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extensions ['ros']
+[0.730s] Level 1:colcon.colcon_core.package_identification:_identify(pioneer_nav) by extension 'ros'
+[0.795s] DEBUG:colcon.colcon_core.package_identification:Package 'pioneer_nav' with type 'ros.ament_python' and name 'pioneer_nav'
+[0.795s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.795s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.795s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.796s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.796s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.909s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.910s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.914s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 0 installed packages in /home/ws/ws/src/pioneer_nav/config/install
+[0.917s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 403 installed packages in /opt/ros/jazzy
+[0.924s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[1.053s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'cmake_args' from command line to 'None'
+[1.053s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'cmake_target' from command line to 'None'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'cmake_clean_cache' from command line to 'False'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'cmake_clean_first' from command line to 'False'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'cmake_force_configure' from command line to 'False'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'ament_cmake_args' from command line to 'None'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'catkin_cmake_args' from command line to 'None'
+[1.054s] Level 5:colcon.colcon_core.verb:set package 'pioneer_nav' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.054s] DEBUG:colcon.colcon_core.verb:Building package 'pioneer_nav' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ws/ws/src/build/pioneer_nav', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ws/ws/src/install/pioneer_nav', 'merge_install': False, 'path': '/home/ws/ws/src/pioneer_nav', 'symlink_install': False, 'test_result_base': None}
+[1.054s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[1.057s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[1.057s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/ws/ws/src/pioneer_nav' with build type 'ament_python'
+[1.058s] Level 1:colcon.colcon_core.shell:create_environment_hook('pioneer_nav', 'ament_prefix_path')
+[1.062s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[1.062s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/hook/ament_prefix_path.ps1'
+[1.065s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/hook/ament_prefix_path.dsv'
+[1.067s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/hook/ament_prefix_path.sh'
+[1.070s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.070s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.747s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/ws/ws/src/pioneer_nav'
+[1.747s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.748s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[3.617s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ws/ws/src/pioneer_nav': PYTHONPATH=/home/ws/ws/src/build/pioneer_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/pioneer_nav build --build-base /home/ws/ws/src/build/pioneer_nav/build install --record /home/ws/ws/src/build/pioneer_nav/install.log --single-version-externally-managed install_data
+[4.221s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ws/ws/src/pioneer_nav' returned '0': PYTHONPATH=/home/ws/ws/src/build/pioneer_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/pioneer_nav build --build-base /home/ws/ws/src/build/pioneer_nav/build install --record /home/ws/ws/src/build/pioneer_nav/install.log --single-version-externally-managed install_data
+[4.241s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav' for CMake module files
+[4.241s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav' for CMake config files
+[4.242s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav/lib'
+[4.242s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav/bin'
+[4.242s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav/lib/pkgconfig/pioneer_nav.pc'
+[4.242s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages'
+[4.242s] Level 1:colcon.colcon_core.shell:create_environment_hook('pioneer_nav', 'pythonpath')
+[4.243s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/hook/pythonpath.ps1'
+[4.244s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/hook/pythonpath.dsv'
+[4.244s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/hook/pythonpath.sh'
+[4.245s] Level 1:colcon.colcon_core.environment:checking '/home/ws/ws/src/install/pioneer_nav/bin'
+[4.245s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(pioneer_nav)
+[4.245s] INFO:colcon.colcon_core.shell:Creating package script '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/package.ps1'
+[4.246s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/package.dsv'
+[4.247s] INFO:colcon.colcon_core.shell:Creating package script '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/package.sh'
+[4.248s] INFO:colcon.colcon_core.shell:Creating package script '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/package.bash'
+[4.249s] INFO:colcon.colcon_core.shell:Creating package script '/home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/package.zsh'
+[4.251s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ws/ws/src/install/pioneer_nav/share/colcon-core/packages/pioneer_nav)
+[4.252s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.252s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.252s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[4.252s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.295s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.notify_send': Could not find 'notify-send'
+[4.295s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[4.295s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[4.295s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[4.304s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.Spawn.ExecFailed: /usr/bin/dbus-launch terminated abnormally without any error message
+[4.304s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.305s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ws/ws/src/install/local_setup.ps1'
+[4.307s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/ws/ws/src/install/_local_setup_util_ps1.py'
+[4.309s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ws/ws/src/install/setup.ps1'
+[4.312s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ws/ws/src/install/local_setup.sh'
+[4.313s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/ws/ws/src/install/_local_setup_util_sh.py'
+[4.314s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ws/ws/src/install/setup.sh'
+[4.316s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ws/ws/src/install/local_setup.bash'
+[4.318s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ws/ws/src/install/setup.bash'
+[4.320s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ws/ws/src/install/local_setup.zsh'
+[4.321s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ws/ws/src/install/setup.zsh'

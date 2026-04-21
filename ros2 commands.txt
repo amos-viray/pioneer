@@ -1,0 +1,67 @@
+ros2 commands:
+
+main launch
+ros2 launch pioneer_nav pioneer_sim.launch.py
+
+nav2 launch
+ros2 launch nav2_bringup bringup_launch.py   use_sim_time:=true   map:=/home/ws/maps/new_map1.yaml   params_file:=/home/ws/maps/nav2_params.yaml
+
+slam launch:
+ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true params_file:=/home/ws/ws/src/pioneer_nav/config/mapper_params_online_async.yaml
+
+teleop
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:=/cmd_vel
+ros2 run teleop_twist_joy teleop_node --ros-args --params-file /home/ws/ws/src/pioneer_nav/config/ps_controller.yaml
+ros2 run twist_mux twist_mux --ros-args --params-file /home/ws/ws/src/pioneer_nav/config/twist_mux.yaml -r cmd_vel_out:=diff_cont/cmd_vel_unstamped
+
+        '''
+        Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            parameters=[{
+                'robot_description': open('/home/ws/robots/pioneer.urdf').read(),
+                'use_sim_time': True
+            }]
+        ),
+        '''
+
+        # CUT 1
+        Node(
+            package='nav2_map_server',
+            executable='map_server',
+            parameters=[{
+                'yaml_filename': '/home/ws/maps/new_map1.yaml',
+                'use_sim_time': True
+            }]
+        ),
+        #CUT2
+        # --- SLAM Toolbox
+        Node(
+            package='slam_toolbox',
+            executable='async_slam_toolbox_node',
+            name='slam_toolbox',
+            output='screen',
+            parameters=['/home/ws/ws/src/pioneer_nav/config/slam_params.yaml']
+        ),
+        #CUT3
+        # --- Temporary static map->odom until SLAM takes over (FIX 2)
+        # Remove this once SLAM is confirmed working
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            arguments=['0', '0', '0', '0', '0', '0', 'map', 'odom'],
+            parameters=[{'use_sim_time': True}]
+        ),
+
+nav2 w/ amcl:
+
+activate map server first: ros2 run nav2_map_server map_server --ros-args   -p yaml_filename:=/home/ws/maps/new_map1.yaml   -p use_sim_time:=true
+
+then
+
+ros2 lifecycle set /map_server configure
+
+os2 lifecycle set /map_server activate
+
+ros2 run nav2_amcl amcl --ros-args -p use_sim_time:=true 
+ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true map_subscribe_transient_local:=true

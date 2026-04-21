@@ -1,0 +1,462 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+    <world name="pioneer_world">
+        <include>
+            <uri>file:///home/ws/robots/pioneer.urdf</uri>
+            <name>pioneer</name>
+        </include>
+        <physics name="1ms" type="ignored">
+            <max_step_size>0.001</max_step_size>
+            <real_time_factor>1.0</real_time_factor>
+        </physics>
+        <plugin
+            filename="libgz-sim-physics-system"
+            name="gz::sim::systems::Physics">
+        </plugin>
+        <plugin
+            filename="libgz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands">
+        </plugin>
+        <plugin
+            filename="libgz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster">
+        </plugin>
+        <plugin filename="libgz-sim-imu-system"
+                name="gz::sim::systems::Imu">
+        </plugin>
+        <plugin filename="libgz-sim-sensors-system.so"
+                name="gz::sim::systems::Sensors">
+        </plugin>
+        <plugin filename="libgz-sim-contact-system"
+                name="gz::sim::systems::Contact">
+        </plugin>
+
+        <light type="directional" name="sun">
+                <cast_shadows>true</cast_shadows>
+                <pose>0 0 10 0 0 0</pose>
+                <diffuse>0.8 0.8 0.8 1</diffuse>
+                <specular>0.2 0.2 0.2 1</specular>
+                <attenuation>
+                    <range>1000</range>
+                    <constant>0.9</constant>
+                    <linear>0.01</linear>
+                    <quadratic>0.001</quadratic>
+                </attenuation>
+                <direction>-0.5 0.1 -0.9</direction>
+        </light>
+
+        <model name="ground_middle">
+            <static>true</static>
+            <pose>0 0 0 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>138 37 0.01</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>138 37 0.01</size></box></geometry>
+                    <material>
+                        <ambient>0.2 0.6 0.2 1</ambient>
+                        <diffuse>0.2 0.6 0.2 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="ground_north">
+            <static>true</static>
+            <pose>0 18.5 0 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><cylinder><radius>69</radius><length>0.01</length></cylinder></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><cylinder><radius>69</radius><length>0.01</length></cylinder></geometry>
+                    <material>
+                        <ambient>0.2 0.6 0.2 1</ambient>
+                        <diffuse>0.2 0.6 0.2 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="ground_south">
+            <static>true</static>
+            <pose>0 -18.5 0 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><cylinder><radius>69</radius><length>0.01</length></cylinder></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><cylinder><radius>69</radius><length>0.01</length></cylinder></geometry>
+                    <material>
+                        <ambient>0.2 0.6 0.2 1</ambient>
+                        <diffuse>0.2 0.6 0.2 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+            <model name='wall'>
+                <static>true</static>
+                <pose>5 0 0 0 0 0</pose>
+                <link name='box'>
+                    <pose/>
+                    <inertial>
+                        <mass>1.14395</mass>
+                        <inertia>
+                            <ixx>9.532917</ixx>
+                            <ixy>0</ixy>
+                            <ixz>0</ixz>
+                            <iyy>0.023832</iyy>
+                            <iyz>0</iyz>
+                            <izz>9.556749</izz>
+                        </inertia>
+                    </inertial>
+                    <visual name='visual'>
+                        <geometry>
+                            <box>
+                                <size>0.5 10.0 2.0</size>
+                            </box>
+                        </geometry>
+                        <material>
+                            <ambient>0.0 0.0 1.0 1</ambient>
+                            <diffuse>0.0 0.0 1.0 1</diffuse>
+                            <specular>0.0 0.0 1.0 1</specular>
+                        </material>
+                    </visual>
+                    <collision name='collision'>
+                        <geometry>
+                            <box>
+                                <size>0.5 10.0 2.0</size>
+                            </box>
+                        </geometry>
+                    </collision>
+                    <sensor name='sensor_contact' type='contact'>
+                        <contact>
+                            <collision>collision</collision>
+                        </contact>
+                    </sensor>
+                </link>
+                <plugin filename="libgz-sim-touchplugin-system"
+                        name="gz::sim::systems::TouchPlugin">
+                    <target>vehicle_blue</target>
+                    <namespace>wall</namespace>
+                    <time>0.001</time>
+                    <enabled>true</enabled>
+                </plugin>
+            </model>
+
+        <!-- ===================================================
+             WAYPOINT CONES
+             Loop: Start(0,0) -> WP1(0,4) -> WP2(4,4) -> WP3(4,-2) -> WP4(-2,-2) -> Home
+             All positions well within map bounds (x: -15.5 to +6.1, y: -9.8 to +8.6)
+             =================================================== -->
+
+        <!-- Waypoint 1: (0, 4) — straight ahead from spawn -->
+        <model name="waypoint_cone_0">
+            <static>true</static>
+            <pose>0.00 4.00 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Waypoint 2: (4, 4) — slalom runs between WP1 and WP2 -->
+        <model name="waypoint_cone_1">
+            <static>true</static>
+            <pose>4.00 4.00 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Waypoint 3: (4, -2) -->
+        <model name="waypoint_cone_2">
+            <static>true</static>
+            <pose>4.00 -2.00 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Waypoint 4: (-2, -2) -->
+        <model name="waypoint_cone_3">
+            <static>true</static>
+            <pose>-2.00 -2.00 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- ===================================================
+             SLALOM CONES
+             6 cones zigzagging along the path from WP1(0,4) to WP2(4,4)
+             Spaced every ~0.65m along x, alternating +1.5m/-1.5m in y
+             =================================================== -->
+
+        <!-- Slalom 0: offset +y (left of path) -->
+        <model name="slalom_cone_0">
+            <static>true</static>
+            <pose>0.65 5.50 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Slalom 1: offset -y (right of path) -->
+        <model name="slalom_cone_1">
+            <static>true</static>
+            <pose>1.30 2.50 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Slalom 2: offset +y (left of path) -->
+        <model name="slalom_cone_2">
+            <static>true</static>
+            <pose>2.00 5.50 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Slalom 3: offset -y (right of path) -->
+        <model name="slalom_cone_3">
+            <static>true</static>
+            <pose>2.65 2.50 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Slalom 4: offset +y (left of path) -->
+        <model name="slalom_cone_4">
+            <static>true</static>
+            <pose>3.30 5.50 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+        <!-- Slalom 5: offset -y (right of path) -->
+        <model name="slalom_cone_5">
+            <static>true</static>
+            <pose>3.30 2.50 0.01 0 0 0</pose>
+            <link name="link">
+                <visual name="visual">
+                    <geometry>
+                        <mesh>
+                            <uri>file:///home/ws/meshes/construction_cone.dae</uri>
+                            <scale>4 4 4</scale>
+                        </mesh>
+                    </geometry>
+                    <material>
+                        <ambient>1 0.3 0 1</ambient>
+                        <diffuse>1 0.3 0 1</diffuse>
+                        <specular>0.1 0.1 0.1 1</specular>
+                        <emissive>0 0 0 1</emissive>
+                    </material>
+                </visual>
+                <collision name="collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.15</radius>
+                            <length>0.5</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+        </model>
+
+    </world>
+</sdf>

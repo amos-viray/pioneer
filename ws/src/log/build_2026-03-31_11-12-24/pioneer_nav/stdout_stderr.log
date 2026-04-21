@@ -1,0 +1,32 @@
+running egg_info
+creating ../build/pioneer_nav/pioneer_nav.egg-info
+writing ../build/pioneer_nav/pioneer_nav.egg-info/PKG-INFO
+writing dependency_links to ../build/pioneer_nav/pioneer_nav.egg-info/dependency_links.txt
+writing requirements to ../build/pioneer_nav/pioneer_nav.egg-info/requires.txt
+writing top-level names to ../build/pioneer_nav/pioneer_nav.egg-info/top_level.txt
+writing manifest file '../build/pioneer_nav/pioneer_nav.egg-info/SOURCES.txt'
+reading manifest file '../build/pioneer_nav/pioneer_nav.egg-info/SOURCES.txt'
+writing manifest file '../build/pioneer_nav/pioneer_nav.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/ws/ws/src/build/pioneer_nav/build
+creating /home/ws/ws/src/build/pioneer_nav/build/lib
+creating /home/ws/ws/src/build/pioneer_nav/build/lib/pioneer_nav
+copying pioneer_nav/__init__.py -> /home/ws/ws/src/build/pioneer_nav/build/lib/pioneer_nav
+running install
+running install_lib
+creating /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav
+copying /home/ws/ws/src/build/pioneer_nav/build/lib/pioneer_nav/__init__.py -> /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav
+byte-compiling /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav/__init__.py to __init__.cpython-312.pyc
+running install_data
+creating /home/ws/ws/src/install/pioneer_nav/share/ament_index
+creating /home/ws/ws/src/install/pioneer_nav/share/ament_index/resource_index
+creating /home/ws/ws/src/install/pioneer_nav/share/ament_index/resource_index/packages
+copying resource/pioneer_nav -> /home/ws/ws/src/install/pioneer_nav/share/ament_index/resource_index/packages
+copying package.xml -> /home/ws/ws/src/install/pioneer_nav/share/pioneer_nav
+creating /home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/launch
+copying launch/pioneer_sim.launch.py -> /home/ws/ws/src/install/pioneer_nav/share/pioneer_nav/launch
+running install_egg_info
+Copying ../build/pioneer_nav/pioneer_nav.egg-info to /home/ws/ws/src/install/pioneer_nav/lib/python3.12/site-packages/pioneer_nav-0.0.0-py3.12.egg-info
+running install_scripts
+writing list of installed files to '/home/ws/ws/src/build/pioneer_nav/install.log'

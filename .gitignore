@@ -1,0 +1,6 @@
+ws/install/
+ws/build/
+ws/log/
+*.pdf
+*.gv
+.DS_Store

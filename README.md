@@ -1,10 +1,9 @@
 Howdy.
 
-Must run colcon build in /home/ws/ws:
-
+Must run colcon build in /home/ws/ws if done any changes to launch file:
+Otherwise,
 In terminal:
 cd /home/ws/ws
-colcon build
 source install/setup.bash
 
 To run the simulations:
